@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Online Quiz</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f2f2f2;
+padding:30px;
+}
+
+.box{
+background:white;
+padding:20px;
+border-radius:10px;
+max-width:600px;
+margin:auto;
+}
+
+button{
+background:green;
+color:white;
+border:none;
+padding:10px 20px;
+font-size:16px;
+border-radius:5px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Physics Quiz</h2>
+
+Student Name:
+<input type="text" id="name"><br><br>
+
+<form id="quiz">
+
+<p>1. What is Physics?</p>
+
+<input type="radio" name="q1" value="A"> Study of plants<br>
+<input type="radio" name="q1" value="B"> Study of matter and energy<br>
+<input type="radio" name="q1" value="C"> Study of animals<br>
+<input type="radio" name="q1" value="D"> Study of soil<br>
+
+<br>
+
+<p>2. SI unit of force is?</p>
+
+<input type="radio" name="q2" value="A"> Newton<br>
+<input type="radio" name="q2" value="B"> Joule<br>
+<input type="radio" name="q2" value="C"> Meter<br>
+<input type="radio" name="q2" value="D"> Watt<br>
+
+<br><br>
+
+<button type="button" onclick="check()">Submit</button>
+
+</form>
+
+<h3 id="result"></h3>
+
+</div>
+
+<script>
+
+function check(){
+
+let score=0;
+
+let answers={
+q1:"B",
+q2:"A"
+};
+
+let form=document.forms["quiz"];
+
+for(let q in answers){
+
+if(form[q].value===answers[q]){
+score++;
+}
+
+}
+
+let name=document.getElementById("name").value;
+
+document.getElementById("result").innerHTML=
+name + " your score is "+score+"/2";
+
+}
+
+</script>
+
+</body>
+</html>
